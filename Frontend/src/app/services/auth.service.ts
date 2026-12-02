@@ -41,6 +41,18 @@ export class AuthService {
     return this.http.delete(`${this.apiUrl}/usuario/me`);
   }
 
+  trocarSenha(senhaAtual: string, novaSenha: string){
+    return this.http.put<void>(`${this.apiUrl}/usuario/senha`, {senhaAtual, novaSenha})
+  }
+
+  esqueciSenha(email: string){
+    return this.http.post<void>(`${this.apiUrl}/auth/esqueci-senha`, {email});
+  }
+
+  redefinirSenha(token: string, novaSenha: string){
+    return this.http.post<void>(`${this.apiUrl}/auth/redefinir-senha`, {token, novaSenha});
+  }
+
   logout() {
     localStorage.removeItem(this.CHAVE_TOKEN);
     localStorage.removeItem(this.CHAVE_NOME); // NOVO

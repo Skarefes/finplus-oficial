@@ -5,6 +5,8 @@ import { Configuracoes } from './pages/configuracoes/configuracoes';
 import { Relatorios } from './pages/relatorios/relatorios';
 import { authGuard } from './guards/auth-guard';
 import { Fixos } from './pages/fixos/fixos';
+import { EsqueciSenha } from './pages/esqueci-senha/esqueci-senha';
+import { RedefinirSenha } from './pages/redefinir-senha/redefinir-senha';
 
 export const routes: Routes = [
 
@@ -13,6 +15,8 @@ export const routes: Routes = [
     { path: 'relatorios', component: Relatorios, canActivate: [authGuard] },
     { path: 'fixos', component: Fixos, canActivate: [authGuard]},
     { path: 'configuracoes', component: Configuracoes, canActivate: [authGuard] },
+    {path: 'esqueci-senha', component: EsqueciSenha},
+    {path: 'redefinir-senha', component: RedefinirSenha},
     { path: '**', redirectTo: '' },
     
 

@@ -52,7 +52,11 @@
 
     <button type="button" class="login-alternar" (click)="alternarModo()">
       {{ modoCadastro ? 'Já tenho conta. Entrar' : 'Não tenho conta. Criar agora' }}
+      
     </button>
+        @if (!modoCadastro) {
+      <button type="button" class="login-alternar" routerLink="/esqueci-senha">Esqueci minha senha</button>
+    }
 
     @if (carregando()) {
       <div class="login-carregando" role="status" aria-live="polite">

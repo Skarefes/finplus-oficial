@@ -4,6 +4,117 @@
     <h1>Configurações</h1>
   </section>
 
+  <!--<section class="config-cartao">
+    <h2>Alterar senha</h2>
+
+    <form (ngSubmit)="trocarSenha()">
+      <div class="campos-grid">
+        <div class="campo">
+          <label for="senhaAtual">Senha atual</label>
+          <input type="password" id="senhaAtual" name="senhaAtual" autocomplete="current-password"
+                [(ngModel)]="senhaAtual" required />
+        </div>
+        <div class="campo">
+          <label for="novaSenha">Nova senha</label>
+          <input type="password" id="novaSenha" name="novaSenha" autocomplete="new-password"
+                [(ngModel)]="novaSenha" required />
+        </div>
+        <div class="campo">
+          <label for="confirmarSenha">Confirmar nova senha</label>
+          <input type="password" id="confirmarSenha" name="confirmarSenha" autocomplete="new-password"
+                [(ngModel)]="confirmarSenha" required />
+        </div>
+      </div>
+
+      @if (erroSenha()) {
+        <p class="config-erro" role="alert">{{ erroSenha() }}</p>
+      }
+      @if (sucessoSenha()) {
+        <p class="config-sucesso" role="status">Senha alterada com sucesso.</p>
+      }
+
+      <button type="submit" class="botao-principal"
+              [disabled]="salvandoSenha() || !senhaAtual || novaSenha.length < 6 || !confirmarSenha">
+        {{ salvandoSenha() ? 'Salvando...' : 'Alterar senha' }}
+      </button>
+    </form>
+  </section> -->
+
+
+  <section class="config-cartao">
+    <button
+      type="button"
+      class="cabecalho-senha"
+      (click)="mostrarFormularioSenha = !mostrarFormularioSenha"
+      [attr.aria-expanded]="mostrarFormularioSenha">
+
+      <span>
+        <strong>Alterar senha</strong>
+        <small>Atualize a senha da sua conta</small>
+      </span>
+
+      <span class="icone-expansao">
+        {{ mostrarFormularioSenha ? '−' : '+' }}
+      </span>
+    </button>
+
+    @if (mostrarFormularioSenha) {
+      <form (ngSubmit)="trocarSenha()">
+        <div class="campos-grid">
+          <div class="campo">
+            <label for="senhaAtual">Senha atual</label>
+            <input
+              type="password"
+              id="senhaAtual"
+              name="senhaAtual"
+              autocomplete="current-password"
+              [(ngModel)]="senhaAtual"
+              required />
+          </div>
+
+          <div class="campo">
+            <label for="novaSenha">Nova senha</label>
+            <input
+              type="password"
+              id="novaSenha"
+              name="novaSenha"
+              autocomplete="new-password"
+              [(ngModel)]="novaSenha"
+              required />
+          </div>
+
+          <div class="campo">
+            <label for="confirmarSenha">Confirmar nova senha</label>
+            <input
+              type="password"
+              id="confirmarSenha"
+              name="confirmarSenha"
+              autocomplete="new-password"
+              [(ngModel)]="confirmarSenha"
+              required />
+          </div>
+        </div>
+
+        @if (erroSenha()) {
+          <p class="config-erro" role="alert">{{ erroSenha() }}</p>
+        }
+
+        @if (sucessoSenha()) {
+          <p class="config-sucesso" role="status">
+            Senha alterada com sucesso.
+          </p>
+        }
+
+        <button
+          type="submit"
+          class="botao-principal"
+          [disabled]="salvandoSenha() || !senhaAtual || novaSenha.length < 6 || !confirmarSenha">
+          {{ salvandoSenha() ? 'Salvando...' : 'Salvar nova senha' }}
+        </button>
+      </form>
+    }
+  </section>
+
   <section class="zona-perigo">
     <h2>Excluir conta</h2>
     <p>

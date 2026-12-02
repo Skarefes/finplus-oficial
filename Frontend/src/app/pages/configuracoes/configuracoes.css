@@ -45,3 +45,67 @@
 .botao-perigo:hover {
   filter: brightness(0.92);
 }
+
+.config-cartao {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.config-cartao h2 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.campos-grid {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.config-sucesso {
+  color: var(--verde);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+
+.cabecalho-senha {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cabecalho-senha span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cabecalho-senha strong {
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.cabecalho-senha small {
+  color: #647783;
+  font-size: 0.85rem;
+}
+
+.icone-expansao {
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+
+.config-cartao form {
+  margin-top: 20px;
+}

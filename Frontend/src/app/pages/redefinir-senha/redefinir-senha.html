@@ -1,0 +1,44 @@
+<main class="login-pagina">
+  <section class="login-card">
+    <div class="login-marca">
+      <span class="marca-icone" aria-hidden="true">F</span>
+      <span class="marca-nome">FinPlus</span>
+    </div>
+
+    <h1>Nova senha</h1>
+
+    @if (!token) {
+      <p class="login-erro" role="alert">Link inválido. Peça um novo na tela de login.</p>
+      <button type="button" class="login-alternar" routerLink="/esqueci-senha">Pedir novo link</button>
+    } @else if (concluido()) {
+      <p class="login-texto">Senha alterada com sucesso. Agora é só entrar.</p>
+      <button type="button" class="botao-principal login-botao" routerLink="/login">Ir para o login</button>
+    } @else {
+      <p class="login-texto">Escolha uma nova senha com pelo menos 6 caracteres.</p>
+
+      <form (ngSubmit)="redefinir()">
+        <div class="campos-grid">
+          <div class="campo">
+            <label for="novaSenha">Nova senha</label>
+            <input type="password" id="novaSenha" name="novaSenha" autocomplete="new-password"
+                   [(ngModel)]="novaSenha" required />
+          </div>
+          <div class="campo">
+            <label for="confirmarSenha">Confirmar nova senha</label>
+            <input type="password" id="confirmarSenha" name="confirmarSenha" autocomplete="new-password"
+                   [(ngModel)]="confirmarSenha" required />
+          </div>
+        </div>
+
+        @if (erro()) {
+          <p class="login-erro" role="alert">{{ erro() }}</p>
+        }
+
+        <button type="submit" class="botao-principal login-botao"
+                [disabled]="enviando() || novaSenha.length < 6 || !confirmarSenha">
+          {{ enviando() ? 'Salvando...' : 'Salvar nova senha' }}
+        </button>
+      </form>
+    }
+  </section>
+</main>
