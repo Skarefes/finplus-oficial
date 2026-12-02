@@ -1,9 +1,6 @@
 package com.yama.finplus.controller;
 
-import com.yama.finplus.domain.usuario.DadosCadastroUsuario;
-import com.yama.finplus.domain.usuario.DadosDetalhamentoUsuario;
-import com.yama.finplus.domain.usuario.Usuario;
-import com.yama.finplus.domain.usuario.UsuarioService;
+import com.yama.finplus.domain.usuario.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,5 +29,11 @@ public class UsuarioController {
         String email = authentication.getName();
         usuarioService.deletarUsuario(email);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    @PutMapping("/senha")
+    public ResponseEntity<Void> trocaSenha(@RequestBody @Valid DadosTrocaSenha dadosTrocaSenha, Authentication authentication){
+       usuarioService.trocarSenha(dadosTrocaSenha, authentication.getName());
+       return ResponseEntity.noContent().build();
     }
 }

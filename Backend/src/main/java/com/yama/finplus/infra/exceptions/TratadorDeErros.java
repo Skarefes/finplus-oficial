@@ -47,4 +47,9 @@ public class TratadorDeErros {
     public ResponseEntity<String> tratarTransacaoParcelada(TransacaoParceladaExpcetion ex) {
         return ResponseEntity.badRequest().body(ex.getMessage());
     }
+
+    @ExceptionHandler({SenhaIncorretaException.class, TokenInvalidoException.class})
+    public ResponseEntity<String> regraDeSenha(RuntimeException e) {
+        return ResponseEntity.badRequest().body(e.getMessage());
+    }
 }

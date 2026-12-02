@@ -1,5 +1,6 @@
 package com.yama.finplus.domain.usuario;
 
+import com.yama.finplus.infra.exceptions.SenhaIncorretaException;
 import com.yama.finplus.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -31,5 +32,17 @@ public class UsuarioService {
         var usuario = usuarioRepository.findByEmail(email).orElseThrow(()-> new UsernameNotFoundException("Usuario não encontrado"));
 
         usuarioRepository.delete(usuario);
+    }
+
+    @Transactional
+    public void trocarSenha(DadosTrocaSenha dados, String email){
+        var usuario = usuarioRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Usuario não encontrado"));
+
+        //Bcrypt compara a senha com oque tem no banco
+        if (!passwordEncoder.matches(dados.senhaAtual(), usuario.getSenha())) {
+            throw new SenhaIncorretaException("Senha atual incorreta");
+        }
+
+        usuario.setSenha(passwordEncoder.encode(dados.novaSenha())); // O Transactional grava a informação que ele detectou alteração
     }
 }
