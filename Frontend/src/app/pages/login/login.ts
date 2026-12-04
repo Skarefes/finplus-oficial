@@ -2,6 +2,8 @@ import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { Capacitor } from '@capacitor/core';
+import { AppUpdate, AppUpdateAvailability, AppUpdateResultCode } from '@capawesome/capacitor-app-update';
 
 @Component({
   selector: 'app-login',
@@ -86,5 +88,38 @@ export class Login {
   private pararEspera() {
     this.temporizadores.forEach(clearTimeout);
     this.carregando.set(false);
+  }
+
+  //Metodo que verifica atualizações
+  async ngOnInit(){
+    await this.verificarAtualizacao();
+  }
+
+  private async verificarAtualizacao(){
+    //navegador nao entra nisso
+    if (!Capacitor.isNativePlatform()) return;
+
+    try{
+      //Agr ver com o google play se tem uma nova versão
+      const info = await AppUpdate.getAppUpdateInfo();
+
+      //Caso nao tenha atualizacao
+      if(info.updateAvailability !== AppUpdateAvailability.UPDATE_AVAILABLE) return;
+
+      //Se o google permite a atualizacao imediata, abre a tela para isso
+      if(info.immediateUpdateAllowed){
+        const resultado = await AppUpdate.performImmediateUpdate();
+        if(resultado.code !== AppUpdateResultCode.OK){
+          console.warn('Atualização não concluída: ', resultado.code)
+        }
+      } else {
+        // o Plano B, leva a pessoa até a pagina da play store para atualizar
+        await AppUpdate.openAppStore();
+      }
+
+    }catch (e){
+      //Se der erro, nao prejudica o funcionamento do app
+      console.error('Falha na verificação de atualização', e)
+    }
   }
 }

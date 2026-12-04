@@ -22,7 +22,7 @@
         <span class="icone" aria-hidden="true">R$</span>
       </div>
       <h3>
-        {{ totalReceita() - totalDespesa() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+        {{ receitaMes() - despesaMes() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
       </h3>
       <small>Ganhos - gastos</small>
     </div>
